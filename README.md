@@ -1,24 +1,28 @@
 # Command-Line Expense Tracker
 
-A simple console-based Python program to track your daily expenses. Add, view and delete expenses, and see the total amount spent. Your records are saved to a text file, so they stay even after you close the program.
+A simple console-based Python program to track your daily expenses. Add, view and delete expenses and see the total amount spent (in ₹). All records are saved to a text file, so your data is still there the next time you open the program.
 
 ## Features
 
-- Add a new expense (description and amount)
-- View all saved expenses
-- Delete an expense
-- Show the total amount spent
-- Data is saved to a text file and loaded again on the next run
+- **Add Expense:** enter a name and an amount
+- **View Expenses:** see a numbered list of all saved expenses
+- **Delete Expense:** remove an expense by its number
+- **Total Expenses:** see the total amount spent
+- **Auto-save:** every change is saved to `expenses.txt`
+- **Auto-load:** saved expenses are loaded when the program starts
+- **Error handling:** invalid menu choices, invalid expense numbers and corrupted records in the file are handled without crashing
 
 ## Built With
 
 - Python 3
-- Lists, dictionaries, functions and loops
-- File handling (reading and writing a `.txt` file)
+- Lists and dictionaries to store expenses
+- Functions and loops to organize the program
+- File handling to read and write `expenses.txt`
+- `try/except` for input validation
 
 ## Requirements
 
-- Python 3.x installed on your computer ([download here](https://www.python.org/downloads/))
+- Python 3.x ([download here](https://www.python.org/downloads/))
 
 No external libraries are needed.
 
@@ -40,25 +44,52 @@ No external libraries are needed.
 ## Example Usage
 
 ```
-===== Expense Tracker =====
-1. Add expense
-2. View expenses
-3. Delete expense
-4. Show total
+===== EXPENSE TRACKER =====
+1. Add Expense
+2. View Expenses
+3. Delete Expense
+4. Total Expenses
 5. Exit
-
 Enter your choice: 1
-Enter description: Lunch
+Enter expense name: Lunch
 Enter amount: 150
-Expense added!
+Expenses saved successfully!
+Expense added successfully!
+
+===== EXPENSE TRACKER =====
+...
+Enter your choice: 2
+
+===== YOUR EXPENSES =====
+1. Lunch - ₹150.0
+
+Enter your choice: 4
+Total Expenses: ₹150.0
 ```
+
+## How Data Is Stored
+
+Expenses are saved in `expenses.txt` in the same folder as the program, one per line in the format:
+
+```
+name,amount
+```
+
+For example:
+
+```
+Lunch,150.0
+Bus ticket,40.0
+```
+
+The file is created automatically when you add your first expense.
 
 ## What I Learned
 
-- Structuring a program with functions
-- Storing and managing data with lists and dictionaries
-- Saving and loading data using file handling
-- Handling user input in a loop-based menu
+- Breaking a program into small, reusable functions
+- Storing structured data with lists of dictionaries
+- Reading and writing files so data persists between runs
+- Validating user input with `try/except`
 
 ## Author
 
